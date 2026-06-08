@@ -1,0 +1,7 @@
+.git
+.idea
+.gradle
+build
+tmp-*.html
+emlak-www.html
+*.iml

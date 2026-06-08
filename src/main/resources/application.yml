@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: announcement-parser
+  http:
+    converters:
+      preferred-json-mapper: jackson2
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3315/announcement_parser?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Baku}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:password}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: Asia/Baku
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+
+app:
+  telegram:
+    enabled: ${TELEGRAM_ENABLED:true}
+    bot-token: ${TELEGRAM_BOT_TOKEN:8860108138:AAHc_YMSDV6i2NGgqH7JGMPFUsqulqwdz28}
+    polling-interval-ms: ${TELEGRAM_POLLING_INTERVAL_MS:1500}
+  scraper:
+    enabled: ${SCRAPER_ENABLED:true}
+    poll-interval-ms: ${SCRAPER_POLL_INTERVAL_MS:1800000}
+    request-delay-ms: ${SCRAPER_REQUEST_DELAY_MS:2500}
+    max-results-per-source: ${SCRAPER_MAX_RESULTS:40}
+    user-agent: ${SCRAPER_USER_AGENT:Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36}
+    http-proxy: ${SCRAPER_HTTP_PROXY:}
+    flaresolverr-url: ${SCRAPER_FLARESOLVERR_URL:}
+
+logging:
+  level:
+    az.aladdin.announcementparser: INFO
+server:
+  port: 8091
